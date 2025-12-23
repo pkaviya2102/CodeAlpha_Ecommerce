@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kaviya E-commerce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Welcome Kaviya 🛒</h1>
+
+  <h2>Products</h2>
+  <ul>
+    <li>
+      <img src="images/product1.jpg" width="100">
+      Product 1 - Price: ₹100
+      <button onclick="addToCart('Product 1', 100)">Add to Cart</button>
+    </li>
+    <li>
+      Product 2 - Price: ₹200
+      <button onclick="addToCart('Product 2', 200)">Add to Cart</button>
+    </li>
+    <li>
+      Product 3 - Price: ₹300
+      <button onclick="addToCart('Product 3', 300)">Add to Cart</button>
+    </li>
+  </ul>
+
+  <h2>Cart</h2>
+  <ul id="cartList"></ul>
+
+  <h2>User Registration</h2>
+  <form id="registerForm">
+    Name: <input type="text" id="userName" required>
+    Email: <input type="email" id="userEmail" required>
+    <button type="submit">Register</button>
+  </form>
+
+  <h2>Login</h2>
+  <form id="loginForm">
+    Email: <input type="email" id="loginEmail" required>
+    <button type="submit">Login</button>
+  </form>
+
+  <h2>Place Order</h2>
+  <button onclick="placeOrder()">Place Order</button>
+
+  <script>
+    const users = [];
+    const cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById("cartList");
+      cartList.innerHTML = "";
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item.name + " - ₹" + item.price;
+        cartList.appendChild(li);
+      });
+    }
+
+    // Register
+    document.getElementById("registerForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const name = document.getElementById("userName").value;
+      const email = document.getElementById("userEmail").value;
+      users.push({ name, email });
+      alert("User registered: " + name);
+      this.reset();
+    });
+
+    // Login
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      const user = users.find(u => u.email === email);
+      if(user) alert("Login successful! Welcome " + user.name);
+      else alert("User not found. Please register first.");
+      this.reset();
+    });
+
+    // Place Order
+    function placeOrder() {
+      if(cart.length === 0){
+        alert("Cart is empty! Add products first.");
+      } else {
+        alert("Order placed successfully! 🛒");
+        cart.length = 0;
+        updateCart();
+      }
+    }
+  </script>
+</body>
+</html>
